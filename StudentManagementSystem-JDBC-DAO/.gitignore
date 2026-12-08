@@ -1,0 +1,22 @@
+target/\n.idea/\n*.iml\n.env\n
+# Environment variables and secrets
+.env
+
+
+
+# Maven build files
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Compiled Java files
+*.class
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

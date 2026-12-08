@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS students(
+
+    student_id BIGSERIAL PRIMARY KEY,
+    first_name VARCHAR(80) NOT NULL,
+    last_name VARCHAR(80) NOT NULL,
+    email VARCHAR(160) UNIQUE NOT NULL,
+    student_type VARCHAR(20) NOT NULL CHECK(student_type IN ('UNDERGRADUATE','GRADUATE')), gpa NUMERIC(3,2) NOT NULL CHECK(gpa BETWEEN 0 AND 4));
+
+CREATE TABLE IF NOT EXISTS instructors(
+    instructor_id BIGSERIAL PRIMARY KEY,
+    full_name VARCHAR(160) NOT NULL,
+    email VARCHAR(160) UNIQUE NOT NULL, department VARCHAR(120) NOT NULL);
+CREATE TABLE IF NOT EXISTS courses(course_id BIGSERIAL PRIMARY KEY, course_code VARCHAR(20) UNIQUE NOT NULL, title VARCHAR(160) NOT NULL, credits INT NOT NULL CHECK(credits BETWEEN 1 AND 6), instructor_id BIGINT REFERENCES instructors(instructor_id) ON DELETE SET NULL);
+
+CREATE TABLE IF NOT EXISTS enrollments(
+
+    enrollment_id BIGSERIAL PRIMARY KEY,
+
+student_id BIGINT NOT NULL REFERENCES students(student_id) ON DELETE CASCADE,
+    course_id BIGINT NOT NULL REFERENCES courses(course_id) ON DELETE CASCADE,
+    enrollment_date DATE DEFAULT CURRENT_DATE,
+    status VARCHAR(20) NOT NULL DEFAULT 'ENROLLED' CHECK(status IN ('ENROLLED','COMPLETED','DROPPED')),
+    UNIQUE(student_id,course_id));
